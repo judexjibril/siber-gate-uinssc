@@ -1,0 +1,6 @@
+# Redirect directly to public/
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/parkir-kampus/public/
+    RewriteRule ^(.*)$ /parkir-kampus/public/$1 [R=301,L]
+</IfModule>
