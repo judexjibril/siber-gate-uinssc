@@ -1,6 +1,9 @@
 [build]
 builder = "NIXPACKS"
 
+[phases.build]
+cmds = ["composer dump-autoload --optimize"]
+
 [deploy]
 startCommand = "php artisan config:clear && php artisan cache:clear && php artisan view:clear && php artisan migrate --force && php artisan db:seed --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"
 restartPolicyType = "ON_FAILURE"
