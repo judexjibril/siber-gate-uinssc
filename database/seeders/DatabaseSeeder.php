@@ -14,6 +14,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        if (User::where('email', 'admin@uinssc.ac.id')->exists()) {
+            return;
+        }
+
         // 1. Akun Pengelola & Civitas
         $admin = User::create([
             'nama_lengkap'    => 'Administrator Kampus',
